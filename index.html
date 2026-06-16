@@ -6,73 +6,92 @@
 <title>Dashboard — Viabilidade de Veículo de Renda</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a18;min-height:100vh;padding:1.5rem}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a18;min-height:100vh;padding:1.5rem}
+:root{
+  --bg-primary:#fff;--bg-secondary:#f5f5f3;--bg-info:#E6F1FB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;--bg-danger:#FCEBEB;
+  --text-primary:#1a1a18;--text-secondary:#5f5e5a;--text-info:#185FA5;--text-success:#3B6D11;--text-warning:#854F0B;--text-danger:#A32D2D;
+  --border:#e0dfd8;--br-md:8px;--br-lg:12px;
+  --c-leilao:#185FA5;--c-vista:#3B6D11;--c-fin:#854F0B;--c-alug:#993556
+}
+@media(prefers-color-scheme:dark){
+  body{background:#1a1a18;color:#f0ede6}
   :root{
-    --bg-primary:#ffffff;--bg-secondary:#f5f5f3;--bg-info:#E6F1FB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;--bg-danger:#FCEBEB;
-    --text-primary:#1a1a18;--text-secondary:#5f5e5a;--text-info:#185FA5;--text-success:#3B6D11;--text-warning:#854F0B;--text-danger:#A32D2D;
-    --border:#e0dfd8;--border-md:8px;--border-lg:12px
+    --bg-primary:#2c2c2a;--bg-secondary:#1a1a18;--bg-info:#042C53;--bg-success:#173404;--bg-warning:#412402;--bg-danger:#501313;
+    --text-primary:#f0ede6;--text-secondary:#b4b2a9;--text-info:#85B7EB;--text-success:#C0DD97;--text-warning:#FAC775;--text-danger:#F09595;
+    --border:#444441
   }
-  @media(prefers-color-scheme:dark){
-    body{background:#1a1a18;color:#f0ede6}
-    :root{
-      --bg-primary:#2c2c2a;--bg-secondary:#1a1a18;--bg-info:#042C53;--bg-success:#173404;--bg-warning:#412402;--bg-danger:#501313;
-      --text-primary:#f0ede6;--text-secondary:#b4b2a9;--text-info:#85B7EB;--text-success:#C0DD97;--text-warning:#FAC775;--text-danger:#F09595;
-      --border:#444441
-    }
-  }
-  .wrap{max-width:1100px;margin:0 auto}
-  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px}
-  .header h1{font-size:22px;font-weight:500;color:var(--text-primary)}
-  .header p{font-size:13px;color:var(--text-secondary);margin-top:3px}
-  .card{background:var(--bg-primary);border:0.5px solid var(--border);border-radius:var(--border-lg);padding:1rem 1.25rem;margin-bottom:1rem}
-  .metric-card{background:var(--bg-secondary);border-radius:var(--border-md);padding:.875rem 1rem}
-  .metric-label{font-size:12px;color:var(--text-secondary);margin-bottom:4px}
-  .metric-value{font-size:20px;font-weight:500;color:var(--text-primary)}
-  .metric-sub{font-size:12px;color:var(--text-secondary);margin-top:2px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .gridauto{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-  .input-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-  .input-row label{font-size:13px;color:var(--text-secondary);min-width:200px;flex-shrink:0}
-  .input-row input[type=number],.input-row select{width:150px;font-size:13px;padding:6px 10px;border:0.5px solid var(--border);border-radius:var(--border-md);background:var(--bg-primary);color:var(--text-primary)}
-  .tabs{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
-  .tab{padding:7px 16px;border:0.5px solid var(--border);border-radius:var(--border-md);font-size:13px;cursor:pointer;background:var(--bg-primary);color:var(--text-secondary)}
-  .tab.active{background:var(--bg-info);color:var(--text-info);border-color:#B5D4F4;font-weight:500}
-  .tab:hover{background:var(--bg-secondary)}
-  .scenario-panel{display:none}.scenario-panel.active{display:block}
-  .badge{display:inline-block;padding:3px 10px;border-radius:var(--border-md);font-size:12px;font-weight:500}
-  .badge-low{background:#EAF3DE;color:#3B6D11}
-  .badge-med{background:#FAEEDA;color:#854F0B}
-  .badge-high{background:#FCEBEB;color:#A32D2D}
-  .highlight-row{background:var(--bg-info);border-radius:var(--border-md);padding:.5rem .75rem;margin-bottom:6px}
-  .sep{height:0.5px;background:var(--border);margin:1rem 0}
-  .results-table{width:100%;border-collapse:collapse;font-size:13px}
-  .results-table th{font-weight:500;text-align:left;padding:8px 10px;border-bottom:0.5px solid var(--border);color:var(--text-secondary);font-size:12px}
-  .results-table td{padding:7px 10px;border-bottom:0.5px solid var(--border);color:var(--text-primary)}
-  .results-table tr:last-child td{border-bottom:none}
-  .winner{background:#EAF3DE;color:#3B6D11;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:500}
-  .chart-wrap{position:relative;width:100%}
-  .btn-calc{padding:10px 24px;font-size:14px;font-weight:500;background:var(--bg-info);color:var(--text-info);border:0.5px solid #B5D4F4;border-radius:var(--border-md);cursor:pointer}
-  .btn-calc:hover{opacity:.85}
-  .section-title{font-size:12px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;margin:1.25rem 0 .75rem}
-  .section-title:first-child{margin-top:0}
-  @media(max-width:600px){
-    .grid2,.grid3{grid-template-columns:1fr}
-    .input-row label{min-width:100%;margin-bottom:2px}
-    .input-row input[type=number],.input-row select{width:100%}
-  }
+}
+.wrap{max-width:1140px;margin:0 auto}
+.card{background:var(--bg-primary);border:0.5px solid var(--border);border-radius:var(--br-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.metric-card{background:var(--bg-secondary);border-radius:var(--br-md);padding:.875rem 1rem}
+.metric-label{font-size:12px;color:var(--text-secondary);margin-bottom:4px}
+.metric-value{font-size:20px;font-weight:500;color:var(--text-primary)}
+.metric-sub{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gridauto{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ir{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.ir label{font-size:13px;color:var(--text-secondary);min-width:170px;flex-shrink:0}
+.ir input[type=number],.ir select{width:130px;font-size:13px;padding:5px 9px;border:0.5px solid var(--border);border-radius:var(--br-md);background:var(--bg-primary);color:var(--text-primary)}
+.ir input[type=number]:focus,.ir select:focus{outline:none;border-color:#185FA5}
+.tabs{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.tab{padding:7px 16px;border:0.5px solid var(--border);border-radius:var(--br-md);font-size:13px;cursor:pointer;background:var(--bg-primary);color:var(--text-secondary)}
+.tab.active{background:var(--bg-info);color:var(--text-info);border-color:#B5D4F4;font-weight:500}
+.tab:hover:not(.active){background:var(--bg-secondary)}
+.panel{display:none}.panel.active{display:block}
+.badge{display:inline-block;padding:3px 10px;border-radius:var(--br-md);font-size:12px;font-weight:500}
+.badge-low{background:#EAF3DE;color:#3B6D11}
+.badge-med{background:#FAEEDA;color:#854F0B}
+.badge-high{background:#FCEBEB;color:#A32D2D}
+.hl{background:var(--bg-info);border-radius:var(--br-md);padding:.5rem .75rem;margin-bottom:6px}
+.sep{height:0.5px;background:var(--border);margin:1rem 0}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-weight:500;text-align:left;padding:8px 10px;border-bottom:0.5px solid var(--border);color:var(--text-secondary);font-size:12px}
+.tbl td{padding:7px 10px;border-bottom:0.5px solid var(--border);color:var(--text-primary)}
+.tbl tr:last-child td{border-bottom:none}
+.winner{background:#EAF3DE;color:#3B6D11;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:500}
+.btn{padding:10px 22px;font-size:14px;font-weight:500;background:var(--bg-info);color:var(--text-info);border:0.5px solid #B5D4F4;border-radius:var(--br-md);cursor:pointer}
+.btn:hover{opacity:.85}
+.stitle{font-size:11px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em;margin:1rem 0 .6rem}
+.stitle:first-child{margin-top:0}
+.note{font-size:12px;color:var(--text-secondary);margin-top:4px;padding:6px 10px;background:var(--bg-secondary);border-radius:var(--br-md);border-left:2px solid var(--border)}
+.note.green{border-left-color:#3B6D11;background:var(--bg-success);color:var(--text-success)}
+.note.blue{border-left-color:#185FA5;background:var(--bg-info);color:var(--text-info)}
+
+/* Scenario blocks */
+.scenario-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1rem}
+@media(max-width:900px){.scenario-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.scenario-grid{grid-template-columns:1fr}}
+.sc-block{border:0.5px solid var(--border);border-radius:var(--br-lg);overflow:hidden}
+.sc-header{padding:10px 14px;font-size:13px;font-weight:500;color:#fff;display:flex;align-items:center;gap:8px}
+.sc-body{padding:12px 14px;background:var(--bg-primary)}
+.sc-field{margin-bottom:7px}
+.sc-field label{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:3px}
+.sc-field input{width:100%;font-size:13px;padding:5px 9px;border:0.5px solid var(--border);border-radius:var(--br-md);background:var(--bg-primary);color:var(--text-primary)}
+.sc-field input:focus{outline:none;border-color:#185FA5}
+.sc-excluded{padding:8px 10px;background:var(--bg-secondary);border-radius:var(--br-md);margin-top:8px}
+.sc-excluded p{font-size:11px;color:var(--text-secondary);margin-bottom:4px;font-weight:500}
+.sc-excluded span{display:inline-block;font-size:11px;color:var(--text-secondary);background:var(--bg-primary);border:0.5px solid var(--border);border-radius:4px;padding:2px 7px;margin:2px 2px 0 0;text-decoration:line-through;opacity:.6}
+.opt-check{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);margin-bottom:5px}
+.opt-check input[type=checkbox]{accent-color:#185FA5;width:auto}
+@media(max-width:600px){
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .ir label{min-width:100%;margin-bottom:2px}
+  .ir input[type=number],.ir select{width:100%}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<div class="header">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px">
   <div>
-    <h1>Análise de viabilidade — veículo de renda</h1>
-    <p>Uber · 99 · Entregas · Agregado &nbsp;|&nbsp; Comparativo: leilão · à vista · financiado · aluguel</p>
+    <div style="font-size:22px;font-weight:500;color:var(--text-primary)">Análise de viabilidade — veículo de renda</div>
+    <div style="font-size:13px;color:var(--text-secondary);margin-top:3px">Uber · 99 · Entregas · Agregado &nbsp;|&nbsp; Compare os 4 cenários antes de decidir</div>
   </div>
-  <button class="btn-calc" onclick="recalcular()"><i class="ti ti-refresh"></i> Recalcular</button>
+  <button class="btn" onclick="recalcular()"><i class="ti ti-refresh"></i> Recalcular</button>
 </div>
 
 <div class="tabs">
@@ -83,126 +102,179 @@
   <div class="tab" onclick="showTab('graficos',this)"><i class="ti ti-chart-line"></i> Gráficos</div>
 </div>
 
-<div id="tab-entrada" class="scenario-panel active">
+<!-- ENTRADA -->
+<div id="tab-entrada" class="panel active">
 
-<div class="card">
-  <div class="section-title">Dados do veículo</div>
-  <div class="grid2">
-    <div>
-      <div class="input-row"><label>Valor FIPE (R$)</label><input type="number" id="fipe" value="55000" step="1000"></div>
-      <div class="input-row"><label>Valor compra — leilão (R$)</label><input type="number" id="compra_leilao" value="35000" step="1000"></div>
-      <div class="input-row"><label>Valor compra — à vista (R$)</label><input type="number" id="compra_vista" value="50000" step="1000"></div>
-      <div class="input-row"><label>Valor entrada — financiado (R$)</label><input type="number" id="entrada_fin" value="15000" step="1000"></div>
-      <div class="input-row"><label>Valor financiado (R$)</label><input type="number" id="valor_fin" value="35000" step="1000"></div>
-      <div class="input-row"><label>Taxa financiamento (% a.m.)</label><input type="number" id="taxa_fin" value="1.49" step="0.01"></div>
-      <div class="input-row"><label>Prazo financiamento (meses)</label><input type="number" id="prazo_fin" value="48" step="1"></div>
-    </div>
-    <div>
-      <div class="input-row"><label>Aluguel mensal (R$)</label><input type="number" id="aluguel" value="3200" step="100"></div>
-      <div class="input-row"><label>Depreciação anual (%)</label><input type="number" id="deprec" value="12" step="1"></div>
-      <div class="input-row"><label>IPVA anual (R$)</label><input type="number" id="ipva" value="1100" step="100"></div>
-      <div class="input-row"><label>Licenciamento anual (R$)</label><input type="number" id="licenc" value="250" step="50"></div>
-      <div class="input-row"><label>Seguro mensal (R$)</label><input type="number" id="seguro" value="350" step="50"></div>
-      <div class="input-row"><label>Rastreador/GPS mensal (R$)</label><input type="number" id="rastr" value="80" step="10"></div>
+  <div class="card">
+    <div class="stitle">Cenários — dados do veículo</div>
+    <div style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem">Preencha apenas os cenários que quer comparar. Cada bloco considera somente os custos que se aplicam àquele modelo.</div>
+
+    <div class="scenario-grid">
+
+      <!-- LEILÃO -->
+      <div class="sc-block">
+        <div class="sc-header" style="background:#185FA5"><i class="ti ti-gavel"></i> Leilão</div>
+        <div class="sc-body">
+          <div class="sc-field"><label>Valor de compra (R$)</label><input type="number" id="compra_leilao" value="35000" step="1000"></div>
+          <div class="sc-field"><label>Depreciação anual (%)</label><input type="number" id="deprec_leilao" value="12" step="1"></div>
+          <div class="sc-field"><label>IPVA anual (R$)</label><input type="number" id="ipva_leilao" value="700" step="100"></div>
+          <div class="sc-field"><label>Licenciamento anual (R$)</label><input type="number" id="lic_leilao" value="250" step="50"></div>
+          <div class="sc-field"><label>Seguro mensal (R$)</label><input type="number" id="seg_leilao" value="400" step="50"></div>
+          <div class="sc-field"><label>Rastreador/GPS (R$/mês)</label><input type="number" id="rastr_leilao" value="80" step="10"></div>
+          <div class="note" style="margin-top:8px">
+            <i class="ti ti-info-circle"></i> Veículo <b>pertence a você</b>. Valor residual entra no patrimônio ao final.
+          </div>
+        </div>
+      </div>
+
+      <!-- À VISTA -->
+      <div class="sc-block">
+        <div class="sc-header" style="background:#3B6D11"><i class="ti ti-cash"></i> À vista</div>
+        <div class="sc-body">
+          <div class="sc-field"><label>Valor de compra (R$)</label><input type="number" id="compra_vista" value="50000" step="1000"></div>
+          <div class="sc-field"><label>Depreciação anual (%)</label><input type="number" id="deprec_vista" value="12" step="1"></div>
+          <div class="sc-field"><label>IPVA anual (R$)</label><input type="number" id="ipva_vista" value="1100" step="100"></div>
+          <div class="sc-field"><label>Licenciamento anual (R$)</label><input type="number" id="lic_vista" value="250" step="50"></div>
+          <div class="sc-field"><label>Seguro mensal (R$)</label><input type="number" id="seg_vista" value="350" step="50"></div>
+          <div class="sc-field"><label>Rastreador/GPS (R$/mês)</label><input type="number" id="rastr_vista" value="80" step="10"></div>
+          <div class="note" style="margin-top:8px">
+            <i class="ti ti-info-circle"></i> Veículo <b>pertence a você</b>. Maior investimento inicial, sem dívida.
+          </div>
+        </div>
+      </div>
+
+      <!-- FINANCIADO -->
+      <div class="sc-block">
+        <div class="sc-header" style="background:#854F0B"><i class="ti ti-credit-card"></i> Financiado</div>
+        <div class="sc-body">
+          <div class="sc-field"><label>Valor de compra (R$)</label><input type="number" id="compra_fin" value="50000" step="1000"></div>
+          <div class="sc-field"><label>Entrada (R$)</label><input type="number" id="entrada_fin" value="15000" step="1000"></div>
+          <div class="sc-field"><label>Valor financiado (R$)</label><input type="number" id="valor_fin" value="35000" step="1000"></div>
+          <div class="sc-field"><label>Taxa (% a.m.)</label><input type="number" id="taxa_fin" value="1.49" step="0.01"></div>
+          <div class="sc-field"><label>Prazo (meses)</label><input type="number" id="prazo_fin" value="48" step="1"></div>
+          <div class="sc-field"><label>Depreciação anual (%)</label><input type="number" id="deprec_fin" value="12" step="1"></div>
+          <div class="sc-field"><label>IPVA anual (R$)</label><input type="number" id="ipva_fin" value="1100" step="100"></div>
+          <div class="sc-field"><label>Licenciamento anual (R$)</label><input type="number" id="lic_fin" value="250" step="50"></div>
+          <div class="sc-field"><label>Seguro mensal (R$)</label><input type="number" id="seg_fin" value="350" step="50"></div>
+          <div class="sc-field"><label>Rastreador/GPS (R$/mês)</label><input type="number" id="rastr_fin" value="80" step="10"></div>
+          <div class="note" style="margin-top:8px">
+            <i class="ti ti-info-circle"></i> Veículo <b>pertence a você</b>. Patrimônio = valor do carro − saldo devedor.
+          </div>
+        </div>
+      </div>
+
+      <!-- ALUGUEL -->
+      <div class="sc-block">
+        <div class="sc-header" style="background:#993556"><i class="ti ti-key"></i> Aluguel</div>
+        <div class="sc-body">
+          <div class="sc-field"><label>Aluguel mensal (R$)</label><input type="number" id="aluguel" value="3200" step="100"></div>
+          <div class="sc-field"><label>Depósito / caução (R$)</label><input type="number" id="caucao" value="3200" step="100"></div>
+          <div class="sc-excluded">
+            <p><i class="ti ti-ban"></i> Não inclui — responsabilidade da locadora:</p>
+            <span>IPVA</span>
+            <span>Licenciamento</span>
+            <span>Seguro</span>
+            <span>Depreciação</span>
+            <span>Revenda</span>
+          </div>
+          <div class="note" style="margin-top:8px;border-left-color:#993556;background:#FBEAF0;color:#72243E">
+            <i class="ti ti-info-circle"></i> Veículo <b>não pertence a você</b>. Patrimônio do veículo = R$ 0 ao final.
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
-</div>
 
-<div class="card">
-  <div class="section-title">Operação</div>
-  <div class="grid2">
-    <div>
-      <div class="input-row"><label>Dias trabalhados/mês</label><input type="number" id="dias" value="26" step="1" min="1" max="31"></div>
-      <div class="input-row"><label>Faturamento bruto diário (R$)</label><input type="number" id="fat_dia" value="300" step="10"></div>
-      <div class="input-row"><label>Km médio diário</label><input type="number" id="km_dia" value="200" step="10"></div>
-      <div class="input-row"><label>Consumo do veículo (km/L)</label><input type="number" id="consumo" value="12" step="0.5"></div>
-      <div class="input-row"><label>Preço combustível (R$/L)</label><input type="number" id="comb_preco" value="5.90" step="0.10"></div>
-    </div>
-    <div>
-      <div class="input-row"><label>Modelo de custo do motorista</label>
-        <select id="modelo_moto">
-          <option value="1">Diária fixa</option>
-          <option value="2">Percentual do faturamento</option>
-          <option value="3">Diária + percentual</option>
-        </select>
+  <!-- OPERAÇÃO -->
+  <div class="card">
+    <div class="stitle">Operação — válido para todos os cenários</div>
+    <div class="grid2">
+      <div>
+        <div class="ir"><label>Dias trabalhados/mês</label><input type="number" id="dias" value="26" step="1" min="1" max="31"></div>
+        <div class="ir"><label>Faturamento bruto diário (R$)</label><input type="number" id="fat_dia" value="300" step="10"></div>
+        <div class="ir"><label>Km médio diário</label><input type="number" id="km_dia" value="200" step="10"></div>
+        <div class="ir"><label>Consumo (km/L)</label><input type="number" id="consumo" value="12" step="0.5"></div>
+        <div class="ir"><label>Preço combustível (R$/L)</label><input type="number" id="comb_preco" value="5.90" step="0.10"></div>
       </div>
-      <div class="input-row"><label>Diária do motorista (R$)</label><input type="number" id="diaria_moto" value="150" step="10"></div>
-      <div class="input-row"><label>Comissão do motorista (%)</label><input type="number" id="comissao_moto" value="0" step="1"></div>
-      <div style="margin:10px 0 6px;font-size:12px;font-weight:500;color:var(--text-secondary);border-top:0.5px solid var(--border);padding-top:10px">Benefícios opcionais ao motorista</div>
-      <div class="input-row">
-        <label style="display:flex;align-items:center;gap:6px">
-          <input type="checkbox" id="ck_gps" onchange="toggleOpc('gps')" style="width:auto;accent-color:#185FA5">
-          GPS — INSS s/ sal. mínimo (R$)
-        </label>
-        <input type="number" id="opc_gps" value="178" step="1" disabled style="opacity:.4">
+      <div>
+        <div class="ir"><label>Modelo de custo do motorista</label>
+          <select id="modelo_moto">
+            <option value="1">Diária fixa</option>
+            <option value="2">Percentual do faturamento</option>
+            <option value="3">Diária + percentual</option>
+          </select>
+        </div>
+        <div class="ir"><label>Diária do motorista (R$)</label><input type="number" id="diaria_moto" value="150" step="10"></div>
+        <div class="ir"><label>Comissão (%)</label><input type="number" id="comissao_moto" value="0" step="1"></div>
+        <div class="stitle" style="margin-top:10px">Benefícios opcionais ao motorista</div>
+        <div class="opt-check">
+          <input type="checkbox" id="ck_gps" onchange="toggleOpc('gps')">
+          <label for="ck_gps">INSS/GPS s/ sal. mínimo</label>
+          <input type="number" id="opc_gps" value="178" step="1" disabled style="width:80px;opacity:.4;font-size:12px;padding:4px 7px;border:0.5px solid var(--border);border-radius:var(--br-md);background:var(--bg-primary);color:var(--text-primary)">
+        </div>
+        <div class="opt-check">
+          <input type="checkbox" id="ck_saude" onchange="toggleOpc('saude')">
+          <label for="ck_saude">Plano de saúde (R$/mês)</label>
+          <input type="number" id="opc_saude" value="200" step="10" disabled style="width:80px;opacity:.4;font-size:12px;padding:4px 7px;border:0.5px solid var(--border);border-radius:var(--br-md);background:var(--bg-primary);color:var(--text-primary)">
+        </div>
+        <div class="opt-check">
+          <input type="checkbox" id="ck_seguro_moto" onchange="toggleOpc('seguro_moto')">
+          <label for="ck_seguro_moto">Seguro pago pelo motorista</label>
+          <input type="number" id="opc_seguro_moto" value="350" step="10" disabled style="width:80px;opacity:.4;font-size:12px;padding:4px 7px;border:0.5px solid var(--border);border-radius:var(--br-md);background:var(--bg-primary);color:var(--text-primary)">
+        </div>
+        <div class="ir" style="margin-top:6px"><label>Outros benefícios/mês (R$)</label><input type="number" id="benef_moto" value="0" step="50"></div>
       </div>
-      <div class="input-row">
-        <label style="display:flex;align-items:center;gap:6px">
-          <input type="checkbox" id="ck_saude" onchange="toggleOpc('saude')" style="width:auto;accent-color:#185FA5">
-          Plano de saúde (R$/mês)
-        </label>
-        <input type="number" id="opc_saude" value="200" step="10" disabled style="opacity:.4">
-      </div>
-      <div class="input-row">
-        <label style="display:flex;align-items:center;gap:6px">
-          <input type="checkbox" id="ck_seguro_moto" onchange="toggleOpc('seguro_moto')" style="width:auto;accent-color:#185FA5">
-          Seguro do carro (motorista) (R$/mês)
-        </label>
-        <input type="number" id="opc_seguro_moto" value="350" step="10" disabled style="opacity:.4">
-      </div>
-      <div class="input-row"><label>Outros benefícios/mês (R$)</label><input type="number" id="benef_moto" value="0" step="50"></div>
     </div>
   </div>
-</div>
 
-<div class="card">
-  <div class="section-title">Custos operacionais mensais</div>
-  <div class="grid2">
-    <div>
-      <div class="input-row"><label>Pedágios (R$)</label><input type="number" id="pedagio" value="100" step="10"></div>
-      <div class="input-row"><label>Estacionamentos (R$)</label><input type="number" id="estac" value="50" step="10"></div>
-      <div class="input-row"><label>Lavagens (R$)</label><input type="number" id="lavagem" value="80" step="10"></div>
-      <div class="input-row"><label>Internet / celular (R$)</label><input type="number" id="internet" value="70" step="10"></div>
-      <div class="input-row"><label>Contabilidade (R$)</label><input type="number" id="contab" value="150" step="10"></div>
-      <div class="input-row"><label>Taxas bancárias (R$)</label><input type="number" id="banco" value="30" step="10"></div>
-    </div>
-    <div>
-      <div class="input-row"><label>Troca de óleo/mês (R$)</label><input type="number" id="oleo" value="80" step="10"></div>
-      <div class="input-row"><label>Pneus (R$/mês provisionado)</label><input type="number" id="pneus" value="120" step="10"></div>
-      <div class="input-row"><label>Freios e suspensão (R$/mês)</label><input type="number" id="freios" value="80" step="10"></div>
-      <div class="input-row"><label>Revisões / outros (R$/mês)</label><input type="number" id="revisoes" value="100" step="10"></div>
-      <div class="input-row"><label>Fundo corretiva (R$/mês)</label><input type="number" id="fundo_corr" value="150" step="50"></div>
-      <div class="input-row"><label>Fundo emergências (R$/mês)</label><input type="number" id="fundo_emerg" value="100" step="50"></div>
+  <!-- CUSTOS OPERACIONAIS -->
+  <div class="card">
+    <div class="stitle">Custos operacionais e manutenção — válido para todos os cenários</div>
+    <div class="grid2">
+      <div>
+        <div class="stitle">Operacional</div>
+        <div class="ir"><label>Pedágios (R$/mês)</label><input type="number" id="pedagio" value="100" step="10"></div>
+        <div class="ir"><label>Estacionamentos (R$/mês)</label><input type="number" id="estac" value="50" step="10"></div>
+        <div class="ir"><label>Lavagens (R$/mês)</label><input type="number" id="lavagem" value="80" step="10"></div>
+        <div class="ir"><label>Internet / celular (R$/mês)</label><input type="number" id="internet" value="70" step="10"></div>
+        <div class="ir"><label>Contabilidade (R$/mês)</label><input type="number" id="contab" value="150" step="10"></div>
+        <div class="ir"><label>Taxas bancárias (R$/mês)</label><input type="number" id="banco" value="30" step="10"></div>
+      </div>
+      <div>
+        <div class="stitle">Manutenção</div>
+        <div class="ir"><label>Troca de óleo (R$/mês)</label><input type="number" id="oleo" value="80" step="10"></div>
+        <div class="ir"><label>Pneus provisionado (R$/mês)</label><input type="number" id="pneus" value="120" step="10"></div>
+        <div class="ir"><label>Freios e suspensão (R$/mês)</label><input type="number" id="freios" value="80" step="10"></div>
+        <div class="ir"><label>Revisões / outros (R$/mês)</label><input type="number" id="revisoes" value="100" step="10"></div>
+        <div class="ir"><label>Fundo manutenção corretiva</label><input type="number" id="fundo_corr" value="150" step="50"></div>
+        <div class="ir"><label>Fundo emergências (R$/mês)</label><input type="number" id="fundo_emerg" value="100" step="50"></div>
+      </div>
     </div>
   </div>
+
+  <button class="btn" onclick="recalcular();showTab('resultados',document.querySelectorAll('.tab')[1])">Calcular e ver resultados <i class="ti ti-arrow-right"></i></button>
 </div>
 
-<button class="btn-calc" onclick="recalcular();showTab('resultados',document.querySelectorAll('.tab')[1])">Calcular → <i class="ti ti-arrow-right"></i></button>
-</div>
+<!-- RESULTADOS -->
+<div id="tab-resultados" class="panel"><div id="res-content" style="color:var(--text-secondary);padding:2rem 0">Preencha os dados e clique em Calcular.</div></div>
+<div id="tab-comparativo" class="panel"><div id="comp-content" style="color:var(--text-secondary);padding:2rem 0">Preencha os dados e clique em Calcular.</div></div>
+<div id="tab-sensibilidade" class="panel"><div id="sens-content" style="color:var(--text-secondary);padding:2rem 0">Preencha os dados e clique em Calcular.</div></div>
+<div id="tab-graficos" class="panel"><div id="graf-content" style="color:var(--text-secondary);padding:2rem 0">Preencha os dados e clique em Calcular.</div></div>
 
-<div id="tab-resultados" class="scenario-panel"><div id="res-content" style="color:var(--text-secondary);padding:2rem 0">Preencha os dados e clique em Calcular.</div></div>
-<div id="tab-comparativo" class="scenario-panel"><div id="comp-content" style="color:var(--text-secondary);padding:2rem 0">Preencha os dados e clique em Calcular.</div></div>
-<div id="tab-sensibilidade" class="scenario-panel"><div id="sens-content" style="color:var(--text-secondary);padding:2rem 0">Preencha os dados e clique em Calcular.</div></div>
-<div id="tab-graficos" class="scenario-panel"><div id="graf-content" style="color:var(--text-secondary);padding:2rem 0">Preencha os dados e clique em Calcular.</div></div>
-
-</div>
+</div><!-- /wrap -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
 let charts=[];
 function v(id){return parseFloat(document.getElementById(id).value)||0;}
 function toggleOpc(id){
-  const el=document.getElementById('opc_'+id);
-  const ck=document.getElementById('ck_'+id);
-  el.disabled=!ck.checked;
-  el.style.opacity=ck.checked?'1':'.4';
+  const el=document.getElementById('opc_'+id),ck=document.getElementById('ck_'+id);
+  el.disabled=!ck.checked;el.style.opacity=ck.checked?'1':'.4';
 }
-function vOpc(id){
-  const ck=document.getElementById('ck_'+id);
-  return ck&&ck.checked?v('opc_'+id):0;
-}
+function vOpc(id){const ck=document.getElementById('ck_'+id);return ck&&ck.checked?v('opc_'+id):0;}
 function showTab(t,el){
-  document.querySelectorAll('.scenario-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(tb=>tb.classList.remove('active'));
   document.getElementById('tab-'+t).classList.add('active');
   if(el)el.classList.add('active');
@@ -210,75 +282,80 @@ function showTab(t,el){
 function brl(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR');}
 function pct(n){return n.toFixed(1)+'%';}
 function mes(n){return Math.round(n)+' meses';}
-function calcParcelaPMT(pv,r,n){if(r===0)return pv/n;return pv*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);}
+function pmt(pv,r,n){if(r===0)return pv/n;return pv*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);}
 
-function calcCenario(compra,tipo){
+function calcCenario(cfg){
   const dias=v('dias'),fat_dia=v('fat_dia'),km_dia=v('km_dia'),consumo=v('consumo'),comb=v('comb_preco');
   const modelo=parseInt(document.getElementById('modelo_moto').value);
   const diaria_m=v('diaria_moto'),comissao_m=v('comissao_moto')/100,benef_m=v('benef_moto');
-  const fat_mes=fat_dia*dias,fat_ano=fat_mes*12;
+  const opc=vOpc('gps')+vOpc('saude')+vOpc('seguro_moto');
+  const fat_mes=fat_dia*dias;
   const comb_mes=(km_dia*dias/consumo)*comb;
-  const opc_gps=vOpc('gps'),opc_saude=vOpc('saude'),opc_seguro_moto=vOpc('seguro_moto');
-  const benef_total=benef_m+opc_gps+opc_saude+opc_seguro_moto;
-  let custo_moto=0;
-  if(modelo===1)custo_moto=diaria_m*dias+benef_total;
-  else if(modelo===2)custo_moto=fat_mes*comissao_m+benef_total;
-  else custo_moto=diaria_m*dias+fat_mes*comissao_m+benef_total;
-  const oper_mes=v('pedagio')+v('estac')+v('lavagem')+v('internet')+v('contab')+v('banco');
-  const manut_mes=v('oleo')+v('pneus')+v('freios')+v('revisoes')+v('fundo_corr')+v('fundo_emerg');
-  let fixo_mes=0,inv_inicial=0,saldo_devedor=0,parcela_mes=0,val_veic=compra;
-  if(tipo==='aluguel'){fixo_mes=v('aluguel');inv_inicial=v('aluguel')*2;val_veic=0;}
-  else{
-    fixo_mes=v('seguro')+v('rastr')+v('ipva')/12+v('licenc')/12;
-    if(tipo==='financiado'){
-      inv_inicial=v('entrada_fin');
-      const r=v('taxa_fin')/100,n=v('prazo_fin');
-      parcela_mes=calcParcelaPMT(v('valor_fin'),r,n);
-      saldo_devedor=v('valor_fin');
-    }else{inv_inicial=compra;}
+  let custo_moto=benef_m+opc;
+  if(modelo===1)custo_moto+=diaria_m*dias;
+  else if(modelo===2)custo_moto+=fat_mes*comissao_m;
+  else custo_moto+=diaria_m*dias+fat_mes*comissao_m;
+  const oper=v('pedagio')+v('estac')+v('lavagem')+v('internet')+v('contab')+v('banco');
+  const manut=v('oleo')+v('pneus')+v('freios')+v('revisoes')+v('fundo_corr')+v('fundo_emerg');
+  let fixo=0,inv=0,sd=0,parcela=0,compra=cfg.compra||0;
+
+  if(cfg.tipo==='aluguel'){
+    fixo=v('aluguel');
+    inv=v('caucao');
+  } else {
+    fixo=(cfg.seg||0)+(cfg.rastr||0)+(cfg.ipva||0)/12+(cfg.lic||0)/12;
+    if(cfg.tipo==='financiado'){
+      inv=v('entrada_fin');
+      parcela=pmt(v('valor_fin'),v('taxa_fin')/100,v('prazo_fin'));
+      sd=v('valor_fin');
+    } else {
+      inv=compra;
+    }
   }
-  const custo_total_mes=comb_mes+custo_moto+oper_mes+manut_mes+fixo_mes+parcela_mes;
-  const lucro_mes=fat_mes-custo_total_mes,lucro_ano=lucro_mes*12;
+
+  const custo_total=comb_mes+custo_moto+oper+manut+fixo+parcela;
+  const lucro_mes=fat_mes-custo_total,lucro_ano=lucro_mes*12;
   const margem=fat_mes>0?(lucro_mes/fat_mes)*100:0;
-  const lucro_km=km_dia*dias>0?lucro_mes/(km_dia*dias):0,lucro_dia=dias>0?lucro_mes/dias:0;
-  const roi=inv_inicial>0?(lucro_ano/inv_inicial)*100:0,payback=lucro_mes>0?inv_inicial/lucro_mes:999;
-  const fluxo_ac=[];let saldo_ac=-inv_inicial,sd=saldo_devedor,vv=compra;
+  const roi=inv>0?(lucro_ano/inv)*100:0;
+  const payback=lucro_mes>0?inv/lucro_mes:999;
+  const deprec=cfg.deprec||0;
+
+  const fluxo=[];let saldo=-inv,sd2=sd,vv=compra;
   for(let m=1;m<=36;m++){
-    saldo_ac+=lucro_mes;
-    if(tipo==='financiado'&&sd>0){const r=v('taxa_fin')/100,j=sd*r;sd=Math.max(0,sd-(parcela_mes-j));}
-    vv=tipo!=='aluguel'?compra*Math.pow(1-(v('deprec')/100/12),m):0;
-    const pat=saldo_ac+vv-(tipo==='financiado'?sd:0);
-    fluxo_ac.push({mes:m,caixa:Math.round(saldo_ac),pat:Math.round(pat)});
+    saldo+=lucro_mes;
+    if(cfg.tipo==='financiado'&&sd2>0){const r=v('taxa_fin')/100,j=sd2*r;sd2=Math.max(0,sd2-(parcela-j));}
+    vv=cfg.tipo!=='aluguel'?compra*Math.pow(1-(deprec/100/12),m):0;
+    fluxo.push({caixa:Math.round(saldo),pat:Math.round(saldo+vv-(cfg.tipo==='financiado'?sd2:0))});
   }
-  return{fat_mes,fat_ano,comb_mes,custo_moto,oper_mes,manut_mes,fixo_mes,parcela_mes,
-    custo_total_mes,lucro_mes,lucro_ano,margem,lucro_km,lucro_dia,
-    inv_inicial,roi,payback,pat12:fluxo_ac[11].pat,pat24:fluxo_ac[23].pat,pat36:fluxo_ac[35].pat,
-    lucro_ac36:lucro_mes*36,fluxo_ac,tipo};
+  return{fat_mes,comb_mes,custo_moto,oper,manut,fixo,parcela,custo_total,lucro_mes,lucro_ano,
+    margem,roi,payback,inv,pat12:fluxo[11].pat,pat24:fluxo[23].pat,pat36:fluxo[35].pat,
+    lucro_ac36:lucro_mes*36,fluxo,tipo:cfg.tipo,lucro_dia:dias>0?lucro_mes/dias:0,
+    lucro_km:km_dia*dias>0?lucro_mes/(km_dia*dias):0};
 }
 
-function riskScore(tipo,c){
-  if(tipo==='leilao')return{score:7,label:'Alto risco',cls:'badge-high'};
-  if(tipo==='vista')return{score:3,label:'Baixo risco',cls:'badge-low'};
-  if(tipo==='financiado')return c.lucro_mes>200?{score:4,label:'Médio risco',cls:'badge-med'}:{score:6,label:'Alto risco',cls:'badge-high'};
-  return{score:4,label:'Médio risco',cls:'badge-med'};
+function risk(tipo,c){
+  if(tipo==='leilao')return{label:'Alto risco',cls:'badge-high'};
+  if(tipo==='vista')return{label:'Baixo risco',cls:'badge-low'};
+  if(tipo==='financiado')return c.lucro_mes>200?{label:'Médio risco',cls:'badge-med'}:{label:'Alto risco',cls:'badge-high'};
+  return{label:'Médio risco',cls:'badge-med'};
 }
 
-function mc(label,value,sub,color){
-  return`<div class="metric-card"><div class="metric-label">${label}</div><div class="metric-value"style="color:${color||'var(--text-primary)'}">${value}</div>${sub?`<div class="metric-sub">${sub}</div>`:''}</div>`;
+function mc(label,val,sub,col){
+  return`<div class="metric-card"><div class="metric-label">${label}</div><div class="metric-value"style="color:${col||'var(--text-primary)'}">${val}</div>${sub?`<div class="metric-sub">${sub}</div>`:''}</div>`;
 }
 
-function renderCard(nome,c,tipo,cor){
-  const risk=riskScore(tipo,c);
-  return`<div class="card"style="border-top:3px solid ${cor}">
+function renderCard(nome,c,tipo,cor,icon){
+  const r=risk(tipo,c);
+  return`<div class="card"style="border-top:3px solid ${cor};padding:1rem">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <div style="font-size:15px;font-weight:500;color:${cor}">${nome}</div>
-      <span class="badge ${risk.cls}">${risk.label}</span>
+      <div style="font-size:15px;font-weight:500;color:${cor}"><i class="ti ${icon}"></i> ${nome}</div>
+      <span class="badge ${r.cls}">${r.label}</span>
     </div>
     <div class="gridauto"style="margin-bottom:12px">
       ${mc('Faturamento bruto/mês',brl(c.fat_mes),'','')}
-      ${mc('Custo total/mês',brl(c.custo_total_mes),'','')}
+      ${mc('Custo total/mês',brl(c.custo_total),'','')}
       ${mc('Lucro líquido/mês',brl(c.lucro_mes),c.margem.toFixed(1)+'% margem',c.lucro_mes>=0?'#3B6D11':'#A32D2D')}
-      ${mc('Investimento inicial',brl(c.inv_inicial),'','')}
+      ${mc('Investimento inicial',brl(c.inv),'','')}
     </div>
     <div class="sep"></div>
     <div class="gridauto">
@@ -288,145 +365,128 @@ function renderCard(nome,c,tipo,cor){
       ${mc('Lucro/km','R$ '+c.lucro_km.toFixed(2),'','')}
     </div>
     <div class="sep"></div>
-    <div style="font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:8px">Patrimônio acumulado</div>
+    <div style="font-size:12px;font-weight:500;color:var(--text-secondary);margin-bottom:8px">Patrimônio acumulado</div>
     <div class="grid3">
       ${mc('12 meses',brl(c.pat12),'',c.pat12>=0?'#3B6D11':'#A32D2D')}
       ${mc('24 meses',brl(c.pat24),'',c.pat24>=0?'#3B6D11':'#A32D2D')}
       ${mc('36 meses',brl(c.pat36),'',c.pat36>=0?'#3B6D11':'#A32D2D')}
     </div>
+    ${tipo==='aluguel'?`<div class="note"style="margin-top:10px;border-left-color:#993556;background:#FBEAF0;color:#72243E"><i class="ti ti-info-circle"></i> Veículo não é seu — patrimônio do veículo = R$ 0</div>`:''}
     <div class="sep"></div>
     <div style="font-size:12px;color:var(--text-secondary)">
-      Combustível: ${brl(c.comb_mes)}/mês &nbsp;|&nbsp; Motorista: ${brl(c.custo_moto)}/mês &nbsp;|&nbsp; Manutenção: ${brl(c.manut_mes)}/mês
-      ${c.parcela_mes?` &nbsp;|&nbsp; Parcela: ${brl(c.parcela_mes)}/mês`:''}
+      Combustível: ${brl(c.comb_mes)}/mês &nbsp;|&nbsp; Motorista: ${brl(c.custo_moto)}/mês &nbsp;|&nbsp; Manutenção: ${brl(c.manut)}/mês
+      ${c.parcela?` &nbsp;|&nbsp; Parcela: ${brl(c.parcela)}/mês`:''}
     </div>
   </div>`;
 }
 
-function row(label,vals,winCond){
-  return`<tr><td style="font-weight:500;font-size:13px">${label}</td>${vals.map((v,i)=>`<td>${winCond(i)?`<span style="font-weight:500">${v} <span class="winner">✓</span></span>`:v}</td>`).join('')}</tr>`;
+function trow(label,vals,winFn){
+  return`<tr><td style="font-weight:500">${label}</td>${vals.map((x,i)=>`<td>${winFn(i)?`<span style="font-weight:500">${x} <span class="winner">✓</span></span>`:x}</td>`).join('')}</tr>`;
+}
+
+function getCenarios(){
+  return{
+    cl:calcCenario({tipo:'leilao',compra:v('compra_leilao'),deprec:v('deprec_leilao'),ipva:v('ipva_leilao'),lic:v('lic_leilao'),seg:v('seg_leilao'),rastr:v('rastr_leilao')}),
+    cv:calcCenario({tipo:'vista',compra:v('compra_vista'),deprec:v('deprec_vista'),ipva:v('ipva_vista'),lic:v('lic_vista'),seg:v('seg_vista'),rastr:v('rastr_vista')}),
+    cf:calcCenario({tipo:'financiado',compra:v('compra_fin'),deprec:v('deprec_fin'),ipva:v('ipva_fin'),lic:v('lic_fin'),seg:v('seg_fin'),rastr:v('rastr_fin')}),
+    ca:calcCenario({tipo:'aluguel'})
+  };
 }
 
 function recalcular(){
-  const cl=calcCenario(v('compra_leilao'),'leilao');
-  const cv=calcCenario(v('compra_vista'),'vista');
-  const cf=calcCenario(v('compra_vista'),'financiado');
-  const ca=calcCenario(0,'aluguel');
-  const cores={leilao:'#185FA5',vista:'#3B6D11',financiado:'#854F0B',aluguel:'#993556'};
-  const lucros=[cl.lucro_mes,cv.lucro_mes,cf.lucro_mes,ca.lucro_mes];
-  const pats=[cl.pat36,cv.pat36,cf.pat36,ca.pat36];
-  const rois=[cl.roi,cv.roi,cf.roi,ca.roi];
-  const invs=[cl.inv_inicial,cv.inv_inicial,cf.inv_inicial,ca.inv_inicial];
-  const nomeLabel=['Leilão','À vista','Financiado','Aluguel'];
-  const iML=lucros.indexOf(Math.max(...lucros)),iMP=pats.indexOf(Math.max(...pats));
-  const iMR=rois.indexOf(Math.max(...rois)),iMI=invs.indexOf(Math.min(...invs));
-  const rs=[7,3,cf.lucro_mes>200?4:6,4];const iMRisco=rs.indexOf(Math.min(...rs));
-
+  const{cl,cv,cf,ca}=getCenarios();
+  const cores=['#185FA5','#3B6D11','#854F0B','#993556'];
+  const icons=['ti-gavel','ti-cash','ti-credit-card','ti-key'];
+  const nomes=['Leilão','À vista','Financiado','Aluguel'];
+  const tipos=['leilao','vista','financiado','aluguel'];
+  const cs=[cl,cv,cf,ca];
+  const lucros=cs.map(c=>c.lucro_mes),pats=cs.map(c=>c.pat36),rois=cs.map(c=>c.roi),invs=cs.map(c=>c.inv);
   const hlBg=['var(--bg-info)','var(--bg-success)','var(--bg-warning)','var(--bg-danger)'];
   const hlTxt=['var(--text-info)','var(--text-success)','var(--text-warning)','var(--text-danger)'];
-  const hlTitles=['Melhor lucro mensal','Melhor patrimônio (36m)','Melhor ROI','Menor risco'];
-  const hlVals=[`${nomeLabel[iML]} — ${brl(lucros[iML])}`,`${nomeLabel[iMP]} — ${brl(pats[iMP])}`,`${nomeLabel[iMR]} — ${pct(rois[iMR])}`,nomeLabel[iMRisco]];
+  const iML=lucros.indexOf(Math.max(...lucros)),iMP=pats.indexOf(Math.max(...pats));
+  const iMR=rois.indexOf(Math.max(...rois));
+  const rs=[7,3,cf.lucro_mes>200?4:6,4];const iMRisco=rs.indexOf(Math.min(...rs));
+  const hlT=['Melhor lucro mensal','Melhor patrimônio (36m)','Melhor ROI','Menor risco'];
+  const hlV=[`${nomes[iML]} — ${brl(lucros[iML])}`,`${nomes[iMP]} — ${brl(pats[iMP])}`,`${nomes[iMR]} — ${pct(rois[iMR])}`,nomes[iMRisco]];
 
-  const resHTML=`
-    <div class="gridauto" style="margin-bottom:1rem">
-      ${hlTitles.map((t,i)=>`<div class="highlight-row"style="background:${hlBg[i]}">
-        <div style="font-size:11px;color:${hlTxt[i]}">${t}</div>
-        <div style="font-size:14px;font-weight:500;color:var(--text-primary)">${hlVals[i]}</div>
-      </div>`).join('')}
+  document.getElementById('res-content').innerHTML=`
+    <div class="gridauto"style="margin-bottom:1rem">
+      ${hlT.map((t,i)=>`<div class="hl"style="background:${hlBg[i]}"><div style="font-size:11px;color:${hlTxt[i]}">${t}</div><div style="font-size:14px;font-weight:500">${hlV[i]}</div></div>`).join('')}
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-      ${renderCard('Leilão',cl,'leilao',cores.leilao)}
-      ${renderCard('À vista',cv,'vista',cores.vista)}
-      ${renderCard('Financiado',cf,'financiado',cores.financiado)}
-      ${renderCard('Aluguel',ca,'aluguel',cores.aluguel)}
+    <div class="grid2"style="gap:1rem">
+      ${cs.map((c,i)=>renderCard(nomes[i],c,tipos[i],cores[i],icons[i])).join('')}
     </div>`;
-  document.getElementById('res-content').innerHTML=resHTML;
 
-  const pats12=[cl.pat12,cv.pat12,cf.pat12,ca.pat12];
-  const pats24=[cl.pat24,cv.pat24,cf.pat24,ca.pat24];
-  const pats36=[cl.pat36,cv.pat36,cf.pat36,ca.pat36];
-  const lacs=[cl.lucro_ac36,cv.lucro_ac36,cf.lucro_ac36,ca.lucro_ac36];
-  const ctots=[cl.custo_total_mes,cv.custo_total_mes,cf.custo_total_mes,ca.custo_total_mes];
-  const mrgs=[cl.margem,cv.margem,cf.margem,ca.margem];
-  const pays=[cl.payback,cv.payback,cf.payback,ca.payback];
+  const p12=cs.map(c=>c.pat12),p24=cs.map(c=>c.pat24),p36=cs.map(c=>c.pat36);
+  const lacs=cs.map(c=>c.lucro_ac36),ctots=cs.map(c=>c.custo_total),mrgs=cs.map(c=>c.margem),pays=cs.map(c=>c.payback);
+  const hdr=`<thead><tr><th>Indicador</th>${nomes.map((n,i)=>`<th style="color:${cores[i]}">${n}</th>`).join('')}</tr></thead>`;
+  document.getElementById('comp-content').innerHTML=`<div class="card"><div style="font-size:15px;font-weight:500;margin-bottom:1rem">Tabela comparativa completa</div><div style="overflow-x:auto"><table class="tbl"style="min-width:600px">${hdr}<tbody>
+    ${trow('Investimento inicial',cs.map(c=>brl(c.inv)),i=>invs[i]===Math.min(...invs))}
+    ${trow('Faturamento bruto/mês',cs.map(c=>brl(c.fat_mes)),()=>false)}
+    ${trow('Custo total/mês',cs.map(c=>brl(c.custo_total)),i=>ctots[i]===Math.min(...ctots))}
+    ${trow('Lucro líquido/mês',cs.map(c=>brl(c.lucro_mes)),i=>lucros[i]===Math.max(...lucros))}
+    ${trow('Lucro líquido/ano',cs.map(c=>brl(c.lucro_ano)),i=>lucros[i]===Math.max(...lucros))}
+    ${trow('Margem líquida',cs.map(c=>pct(c.margem)),i=>mrgs[i]===Math.max(...mrgs))}
+    ${trow('ROI anual',cs.map(c=>pct(c.roi)),i=>rois[i]===Math.max(...rois))}
+    ${trow('Payback',cs.map(c=>c.payback<100?mes(c.payback):'—'),i=>pays[i]===Math.min(...pays))}
+    ${trow('Patrimônio 12 meses',cs.map(c=>brl(c.pat12)),i=>p12[i]===Math.max(...p12))}
+    ${trow('Patrimônio 24 meses',cs.map(c=>brl(c.pat24)),i=>p24[i]===Math.max(...p24))}
+    ${trow('Patrimônio 36 meses',cs.map(c=>brl(c.pat36)),i=>p36[i]===Math.max(...p36))}
+    ${trow('Lucro acumulado 36m',cs.map(c=>brl(c.lucro_ac36)),i=>lacs[i]===Math.max(...lacs))}
+    <tr><td style="font-weight:500">Risco operacional</td>
+      <td><span class="badge badge-high">Alto</span></td>
+      <td><span class="badge badge-low">Baixo</span></td>
+      <td><span class="badge ${cf.lucro_mes>200?'badge-med':'badge-high'}">${cf.lucro_mes>200?'Médio':'Alto'}</span></td>
+      <td><span class="badge badge-med">Médio</span></td>
+    </tr>
+    <tr><td style="font-weight:500">Patrimônio do veículo</td>
+      <td style="color:var(--text-success)">Sim — seu</td>
+      <td style="color:var(--text-success)">Sim — seu</td>
+      <td style="color:var(--text-success)">Sim — seu</td>
+      <td style="color:var(--text-danger)">Não — da locadora</td>
+    </tr>
+  </tbody></table></div></div>`;
 
-  document.getElementById('comp-content').innerHTML=`<div class="card"><div style="font-size:15px;font-weight:500;margin-bottom:1rem">Tabela comparativa completa</div><div style="overflow-x:auto"><table class="results-table"style="min-width:600px">
-    <thead><tr><th>Indicador</th><th style="color:${cores.leilao}">Leilão</th><th style="color:${cores.vista}">À vista</th><th style="color:${cores.financiado}">Financiado</th><th style="color:${cores.aluguel}">Aluguel</th></tr></thead>
-    <tbody>
-      ${row('Investimento inicial',[brl(cl.inv_inicial),brl(cv.inv_inicial),brl(cf.inv_inicial),brl(ca.inv_inicial)],i=>invs[i]===Math.min(...invs))}
-      ${row('Faturamento bruto/mês',[brl(cl.fat_mes),brl(cv.fat_mes),brl(cf.fat_mes),brl(ca.fat_mes)],()=>false)}
-      ${row('Custo total/mês',[brl(cl.custo_total_mes),brl(cv.custo_total_mes),brl(cf.custo_total_mes),brl(ca.custo_total_mes)],i=>ctots[i]===Math.min(...ctots))}
-      ${row('Lucro líquido/mês',[brl(cl.lucro_mes),brl(cv.lucro_mes),brl(cf.lucro_mes),brl(ca.lucro_mes)],i=>lucros[i]===Math.max(...lucros))}
-      ${row('Lucro líquido/ano',[brl(cl.lucro_ano),brl(cv.lucro_ano),brl(cf.lucro_ano),brl(ca.lucro_ano)],i=>lucros[i]===Math.max(...lucros))}
-      ${row('Margem líquida',[pct(cl.margem),pct(cv.margem),pct(cf.margem),pct(ca.margem)],i=>mrgs[i]===Math.max(...mrgs))}
-      ${row('ROI anual',[pct(cl.roi),pct(cv.roi),pct(cf.roi),pct(ca.roi)],i=>rois[i]===Math.max(...rois))}
-      ${row('Payback',[mes(cl.payback),mes(cv.payback),mes(cf.payback),mes(ca.payback)],i=>pays[i]===Math.min(...pays))}
-      ${row('Patrimônio 12 meses',[brl(cl.pat12),brl(cv.pat12),brl(cf.pat12),brl(ca.pat12)],i=>pats12[i]===Math.max(...pats12))}
-      ${row('Patrimônio 24 meses',[brl(cl.pat24),brl(cv.pat24),brl(cf.pat24),brl(ca.pat24)],i=>pats24[i]===Math.max(...pats24))}
-      ${row('Patrimônio 36 meses',[brl(cl.pat36),brl(cv.pat36),brl(cf.pat36),brl(ca.pat36)],i=>pats36[i]===Math.max(...pats36))}
-      ${row('Lucro acumulado 36m',[brl(cl.lucro_ac36),brl(cv.lucro_ac36),brl(cf.lucro_ac36),brl(ca.lucro_ac36)],i=>lacs[i]===Math.max(...lacs))}
-      <tr><td style="font-weight:500">Risco operacional</td>
-        <td><span class="badge badge-high">Alto</span></td>
-        <td><span class="badge badge-low">Baixo</span></td>
-        <td><span class="badge ${cf.lucro_mes>200?'badge-med':'badge-high'}">${cf.lucro_mes>200?'Médio':'Alto'}</span></td>
-        <td><span class="badge badge-med">Médio</span></td>
-      </tr>
-    </tbody></table></div></div>`;
-
-  renderSens(cl,cv,cf,ca);
+  renderSens(cl,cv,cf,ca,cores,nomes);
   renderGraficos(cl,cv,cf,ca,cores);
 }
 
-function simLucro(tipo,compra,fat,dias,combPreco){
-  const bkFat=document.getElementById('fat_dia').value;
-  const bkDias=document.getElementById('dias').value;
-  const bkComb=document.getElementById('comb_preco').value;
-  if(fat!==null)document.getElementById('fat_dia').value=fat;
-  if(dias!==null)document.getElementById('dias').value=dias;
-  if(combPreco!==null)document.getElementById('comb_preco').value=combPreco.toFixed(2);
-  const c=calcCenario(compra,tipo);
-  document.getElementById('fat_dia').value=bkFat;
-  document.getElementById('dias').value=bkDias;
-  document.getElementById('comb_preco').value=bkComb;
+function simC(cfg,fat,dias,comb){
+  const ids={fat_dia:fat,dias:dias,comb_preco:comb};
+  const bk={};
+  Object.entries(ids).forEach(([k,val])=>{if(val!==null){bk[k]=document.getElementById(k).value;document.getElementById(k).value=val;}});
+  const c=calcCenario(cfg);
+  Object.entries(bk).forEach(([k,val])=>document.getElementById(k).value=val);
   return c.lucro_mes;
 }
 
-function sensRow(label,vals){
+function sensRow(lbl,vals){
   const mx=Math.max(...vals);
-  return`<tr><td style="font-weight:500">${label}</td>${vals.map(x=>`<td style="${x===mx?'font-weight:500':''}${x<0?';color:#A32D2D':''}">${brl(x)}</td>`).join('')}</tr>`;
+  return`<tr><td style="font-weight:500">${lbl}</td>${vals.map(x=>`<td style="${x===mx?'font-weight:500':''}${x<0?';color:#A32D2D':''}">${brl(x)}</td>`).join('')}</tr>`;
 }
 
-function renderSens(cl,cv,cf,ca){
-  const cores={leilao:'#185FA5',vista:'#3B6D11',financiado:'#854F0B',aluguel:'#993556'};
-  const thead=`<thead><tr><th>Cenário</th><th style="color:${cores.leilao}">Leilão</th><th style="color:${cores.vista}">À vista</th><th style="color:${cores.financiado}">Financiado</th><th style="color:${cores.aluguel}">Aluguel</th></tr></thead>`;
+function cfgs(){
+  return[
+    {tipo:'leilao',compra:v('compra_leilao'),deprec:v('deprec_leilao'),ipva:v('ipva_leilao'),lic:v('lic_leilao'),seg:v('seg_leilao'),rastr:v('rastr_leilao')},
+    {tipo:'vista',compra:v('compra_vista'),deprec:v('deprec_vista'),ipva:v('ipva_vista'),lic:v('lic_vista'),seg:v('seg_vista'),rastr:v('rastr_vista')},
+    {tipo:'financiado',compra:v('compra_fin'),deprec:v('deprec_fin'),ipva:v('ipva_fin'),lic:v('lic_fin'),seg:v('seg_fin'),rastr:v('rastr_fin')},
+    {tipo:'aluguel'}
+  ];
+}
+
+function renderSens(cl,cv,cf,ca,cores,nomes){
+  const hdr=`<thead><tr><th>Cenário</th>${nomes.map((n,i)=>`<th style="color:${cores[i]}">${n}</th>`).join('')}</tr></thead>`;
   let h='';
-  h+=`<div class="card"style="margin-bottom:1rem"><div style="font-size:15px;font-weight:500;margin-bottom:1rem">Receita diária (${v('dias')} dias/mês)</div><div style="overflow-x:auto"><table class="results-table"style="min-width:550px">${thead}<tbody>`;
-  [200,250,300,350,400,450].forEach(r=>{
-    const ll=simLucro('leilao',v('compra_leilao'),r,null,null);
-    const lv=simLucro('vista',v('compra_vista'),r,null,null);
-    const lf=simLucro('financiado',v('compra_vista'),r,null,null);
-    const la=simLucro('aluguel',0,r,null,null);
-    h+=sensRow(`R$ ${r}/dia`,[ll,lv,lf,la]);
-  });
-  h+='</tbody></table></div></div>';
-  h+=`<div class="card"style="margin-bottom:1rem"><div style="font-size:15px;font-weight:500;margin-bottom:1rem">Dias trabalhados (R$ ${v('fat_dia')}/dia)</div><div style="overflow-x:auto"><table class="results-table"style="min-width:550px">${thead}<tbody>`;
-  [22,26,30].forEach(d=>{
-    const ll=simLucro('leilao',v('compra_leilao'),null,d,null);
-    const lv=simLucro('vista',v('compra_vista'),null,d,null);
-    const lf=simLucro('financiado',v('compra_vista'),null,d,null);
-    const la=simLucro('aluguel',0,null,d,null);
-    h+=sensRow(`${d} dias/mês`,[ll,lv,lf,la]);
-  });
-  h+='</tbody></table></div></div>';
-  h+=`<div class="card"><div style="font-size:15px;font-weight:500;margin-bottom:1rem">Variação no combustível</div><div style="overflow-x:auto"><table class="results-table"style="min-width:550px">${thead}<tbody>`;
-  [0,0.1,0.2,0.3].forEach(d=>{
-    const cp=v('comb_preco')*(1+d);
-    const ll=simLucro('leilao',v('compra_leilao'),null,null,cp);
-    const lv=simLucro('vista',v('compra_vista'),null,null,cp);
-    const lf=simLucro('financiado',v('compra_vista'),null,null,cp);
-    const la=simLucro('aluguel',0,null,null,cp);
-    h+=sensRow(d===0?`Atual (R$ ${v('comb_preco').toFixed(2)}/L)`:`+${(d*100).toFixed(0)}% (R$ ${cp.toFixed(2)}/L)`,[ll,lv,lf,la]);
-  });
-  h+='</tbody></table></div></div>';
+  const cfg=cfgs();
+  h+=`<div class="card"style="margin-bottom:1rem"><div style="font-size:15px;font-weight:500;margin-bottom:1rem">Receita diária (${v('dias')} dias/mês)</div><div style="overflow-x:auto"><table class="tbl"style="min-width:550px">${hdr}<tbody>`;
+  [200,250,300,350,400,450].forEach(r=>{h+=sensRow(`R$ ${r}/dia`,cfg.map(c=>simC(c,r,null,null)));});
+  h+=`</tbody></table></div></div>`;
+  h+=`<div class="card"style="margin-bottom:1rem"><div style="font-size:15px;font-weight:500;margin-bottom:1rem">Dias trabalhados (R$ ${v('fat_dia')}/dia)</div><div style="overflow-x:auto"><table class="tbl"style="min-width:550px">${hdr}<tbody>`;
+  [22,26,30].forEach(d=>{h+=sensRow(`${d} dias/mês`,cfg.map(c=>simC(c,null,d,null)));});
+  h+=`</tbody></table></div></div>`;
+  h+=`<div class="card"><div style="font-size:15px;font-weight:500;margin-bottom:1rem">Variação no combustível</div><div style="overflow-x:auto"><table class="tbl"style="min-width:550px">${hdr}<tbody>`;
+  [0,0.1,0.2,0.3].forEach(d=>{const cp=v('comb_preco')*(1+d);h+=sensRow(d===0?`Atual (R$ ${v('comb_preco').toFixed(2)}/L)`:`+${(d*100).toFixed(0)}% (R$ ${cp.toFixed(2)}/L)`,cfg.map(c=>simC(c,null,null,cp)));});
+  h+=`</tbody></table></div></div>`;
   document.getElementById('sens-content').innerHTML=h;
 }
 
@@ -438,79 +498,52 @@ function renderGraficos(cl,cv,cf,ca,cores){
       <div style="font-size:14px;font-weight:500;margin-bottom:.75rem">Fluxo de caixa acumulado — 36 meses</div>
       <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:8px;font-size:12px;color:var(--text-secondary)">
         <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#185FA5"></span>Leilão</span>
-        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#3B6D11;border:1px dashed #3B6D11"></span>À vista</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#3B6D11"></span>À vista</span>
         <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#854F0B"></span>Financiado</span>
         <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#993556"></span>Aluguel</span>
       </div>
-      <div class="chart-wrap"style="height:280px"><canvas id="chart1"role="img"aria-label="Fluxo de caixa acumulado 36 meses">Fluxo de caixa acumulado comparativo.</canvas></div>
+      <div style="position:relative;height:280px"><canvas id="chart1"role="img"aria-label="Fluxo de caixa acumulado">Fluxo de caixa acumulado 36 meses.</canvas></div>
     </div>
     <div class="grid2"style="gap:1rem">
       <div class="card"><div style="font-size:14px;font-weight:500;margin-bottom:.75rem">Lucro mensal por cenário</div>
-        <div class="chart-wrap"style="height:200px"><canvas id="chart2"role="img"aria-label="Lucro mensal comparativo">Lucro mensal dos 4 cenários.</canvas></div></div>
+        <div style="position:relative;height:200px"><canvas id="chart2"role="img"aria-label="Lucro mensal">Lucro mensal comparativo.</canvas></div></div>
       <div class="card"><div style="font-size:14px;font-weight:500;margin-bottom:.75rem">ROI anual por cenário</div>
-        <div class="chart-wrap"style="height:200px"><canvas id="chart3"role="img"aria-label="ROI anual comparativo">ROI anual dos 4 cenários.</canvas></div></div>
+        <div style="position:relative;height:200px"><canvas id="chart3"role="img"aria-label="ROI anual">ROI anual comparativo.</canvas></div></div>
     </div>
     <div class="grid2"style="gap:1rem;margin-top:1rem">
       <div class="card"><div style="font-size:14px;font-weight:500;margin-bottom:.75rem">Distribuição de custos — à vista</div>
-        <div class="chart-wrap"style="height:240px"><canvas id="chart4"role="img"aria-label="Distribuição de custos mensais">Composição dos custos mensais.</canvas></div></div>
+        <div style="position:relative;height:240px"><canvas id="chart4"role="img"aria-label="Custos à vista">Distribuição de custos mensais.</canvas></div></div>
       <div class="card"><div style="font-size:14px;font-weight:500;margin-bottom:.75rem">Evolução patrimonial — 36 meses</div>
-        <div class="chart-wrap"style="height:240px"><canvas id="chart5"role="img"aria-label="Evolução patrimonial 36 meses">Evolução do patrimônio acumulado.</canvas></div></div>
+        <div style="position:relative;height:240px"><canvas id="chart5"role="img"aria-label="Patrimônio 36 meses">Evolução patrimonial.</canvas></div></div>
     </div>`;
 
   setTimeout(()=>{
-    const c1=new Chart(document.getElementById('chart1'),{type:'line',
-      data:{labels:meses,datasets:[
-        {label:'Leilão',data:cl.fluxo_ac.map(x=>x.caixa),borderColor:'#185FA5',backgroundColor:'transparent',borderWidth:2,pointRadius:0},
-        {label:'À vista',data:cv.fluxo_ac.map(x=>x.caixa),borderColor:'#3B6D11',backgroundColor:'transparent',borderWidth:2,pointRadius:0,borderDash:[5,3]},
-        {label:'Financiado',data:cf.fluxo_ac.map(x=>x.caixa),borderColor:'#854F0B',backgroundColor:'transparent',borderWidth:2,pointRadius:0,borderDash:[2,2]},
-        {label:'Aluguel',data:ca.fluxo_ac.map(x=>x.caixa),borderColor:'#993556',backgroundColor:'transparent',borderWidth:2,pointRadius:0,borderDash:[8,4]},
-      ]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
-        scales:{x:{ticks:{autoSkip:true,maxTicksLimit:12,font:{size:11}}},
-          y:{ticks:{callback:n=>n>=0?'R$'+Math.round(n/1000)+'k':'-R$'+Math.round(Math.abs(n)/1000)+'k',font:{size:11}}}}}});
-    charts.push(c1);
-
+    const cs=[cl,cv,cf,ca];const bgs=['#185FA5','#3B6D11','#854F0B','#993556'];
     const nomes=['Leilão','À vista','Financiado','Aluguel'];
-    const bgs=['#185FA5','#3B6D11','#854F0B','#993556'];
+    const dash=[[],[5,3],[2,2],[8,4]];
+    const c1=new Chart(document.getElementById('chart1'),{type:'line',
+      data:{labels:meses,datasets:cs.map((c,i)=>({label:nomes[i],data:c.fluxo.map(x=>x.caixa),borderColor:bgs[i],backgroundColor:'transparent',borderWidth:2,pointRadius:0,borderDash:dash[i]}))},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+        scales:{x:{ticks:{autoSkip:true,maxTicksLimit:12,font:{size:11}}},y:{ticks:{callback:n=>n>=0?'R$'+Math.round(n/1000)+'k':'-R$'+Math.round(Math.abs(n)/1000)+'k',font:{size:11}}}}}});
+    charts.push(c1);
     const c2=new Chart(document.getElementById('chart2'),{type:'bar',
-      data:{labels:nomes,datasets:[{label:'Lucro/mês',data:[cl.lucro_mes,cv.lucro_mes,cf.lucro_mes,ca.lucro_mes].map(x=>Math.round(x)),backgroundColor:bgs}]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
-        scales:{y:{ticks:{callback:n=>'R$'+Math.round(n/1000)+'k',font:{size:11}}},x:{ticks:{font:{size:11}}}}}});
+      data:{labels:nomes,datasets:[{data:cs.map(c=>Math.round(c.lucro_mes)),backgroundColor:bgs}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:n=>'R$'+Math.round(n/1000)+'k',font:{size:11}}},x:{ticks:{font:{size:11}}}}}});
     charts.push(c2);
-
     const c3=new Chart(document.getElementById('chart3'),{type:'bar',
-      data:{labels:nomes,datasets:[{label:'ROI %',data:[cl.roi,cv.roi,cf.roi,ca.roi].map(x=>Math.round(x*10)/10),backgroundColor:bgs}]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
-        scales:{y:{ticks:{callback:n=>n+'%',font:{size:11}}},x:{ticks:{font:{size:11}}}}}});
+      data:{labels:nomes,datasets:[{data:cs.map(c=>Math.round(c.roi*10)/10),backgroundColor:bgs}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:n=>n+'%',font:{size:11}}},x:{ticks:{font:{size:11}}}}}});
     charts.push(c3);
-
     const c4=new Chart(document.getElementById('chart4'),{type:'doughnut',
       data:{labels:['Combustível','Motorista','Operacional','Manutenção','Fixos'],
-        datasets:[{data:[cv.comb_mes,cv.custo_moto,cv.oper_mes,cv.manut_mes,cv.fixo_mes].map(x=>Math.round(x)),
-          backgroundColor:['#185FA5','#3B6D11','#854F0B','#993556','#888780']}]},
+        datasets:[{data:[cv.comb_mes,cv.custo_moto,cv.oper,cv.manut,cv.fixo].map(x=>Math.round(x)),backgroundColor:['#185FA5','#3B6D11','#854F0B','#993556','#888780']}]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12,padding:8}}}}});
     charts.push(c4);
-
-    const pat_l=cl.fluxo_ac.map(x=>x.pat);
-    const pat_v=cv.fluxo_ac.map(x=>x.pat);
-    const pat_f=cf.fluxo_ac.map((x,i)=>{
-      const r=v('taxa_fin')/100,p=calcParcelaPMT(v('valor_fin'),r,v('prazo_fin'));
-      let sd=v('valor_fin');for(let m=0;m<=i;m++){const j=sd*r;sd=Math.max(0,sd-(p-j));}
-      const vv=v('compra_vista')*Math.pow(1-(v('deprec')/100/12),i+1);
-      return Math.round(x.caixa+vv-sd);
-    });
-
     const c5=new Chart(document.getElementById('chart5'),{type:'line',
-      data:{labels:meses,datasets:[
-        {label:'Leilão',data:pat_l,borderColor:'#185FA5',backgroundColor:'transparent',borderWidth:2,pointRadius:0},
-        {label:'À vista',data:pat_v,borderColor:'#3B6D11',backgroundColor:'transparent',borderWidth:2,pointRadius:0,borderDash:[5,3]},
-        {label:'Financiado',data:pat_f,borderColor:'#854F0B',backgroundColor:'transparent',borderWidth:2,pointRadius:0,borderDash:[2,2]},
-        {label:'Aluguel',data:ca.fluxo_ac.map(x=>x.caixa),borderColor:'#993556',backgroundColor:'transparent',borderWidth:2,pointRadius:0,borderDash:[8,4]},
-      ]},
+      data:{labels:meses,datasets:cs.map((c,i)=>({label:nomes[i],data:c.fluxo.map(x=>x.pat),borderColor:bgs[i],backgroundColor:'transparent',borderWidth:2,pointRadius:0,borderDash:dash[i]}))},
       options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12,padding:8}}},
-        scales:{x:{ticks:{autoSkip:true,maxTicksLimit:12,font:{size:11}}},
-          y:{ticks:{callback:n=>n>=0?'R$'+Math.round(n/1000)+'k':'-R$'+Math.round(Math.abs(n)/1000)+'k',font:{size:11}}}}}});
+        scales:{x:{ticks:{autoSkip:true,maxTicksLimit:12,font:{size:11}}},y:{ticks:{callback:n=>n>=0?'R$'+Math.round(n/1000)+'k':'-R$'+Math.round(Math.abs(n)/1000)+'k',font:{size:11}}}}}});
     charts.push(c5);
   },100);
 }
